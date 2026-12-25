@@ -3,7 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>VYSTEM — Teste sua página antes de pagar</title>
+<meta name="description" content="Escolha o modelo do seu negócio, personalize nome e cor, e teste como seu cliente vai pedir pelo WhatsApp antes de pagar.">
+<meta property="og:title" content="VYSTEM — Teste sua página antes de pagar">
+<meta property="og:description" content="Veja sua página funcionando no celular antes de contratar. Agendamento e pedidos direto no WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vystem.com.br/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Fraunces:wght@600&family=Oswald:wght@600&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#08080a;--card:#131318;--line:#2a2a33;--txt:#f4f4f6;--mut:#a9a9b4;--gold:#ffd700}
@@ -19,7 +28,7 @@ header{position:sticky;top:0;background:#08080aee;border-bottom:1px solid var(--
 header .w{display:flex;justify-content:space-between;align-items:center;height:64px}
 .logo{font-size:1.35rem;font-weight:800}
 .btn{display:inline-block;border:0;border-radius:10px;padding:12px 18px;font-weight:800;cursor:pointer;text-align:center;background:var(--gold);color:#09090b}
-.zap{background:#25d366}.mp{background:#009ee3;color:#fff}
+.zap{background:#25d366;color:#051b0e}.mp{background:#009ee3;color:#fff}
 h1{font-size:clamp(2.1rem,5vw,3.6rem);margin:56px 0 14px;max-width:15ch}
 h2{font-size:clamp(1.6rem,3vw,2.2rem);margin:72px 0 18px}
 .mut{color:var(--mut);max-width:60ch}
@@ -72,7 +81,7 @@ footer{border-top:1px solid var(--line);margin-top:72px;padding:24px 0 90px;colo
 <section class="sim" id="simulador">
   <div class="phone" id="phone"><div class="screen" id="screen"></div></div>
   <div class="panel" style="order:-1">
-    <label>Nome da sua empresa<input id="nome" maxlength="32" placeholder="Ex: Clínica Lumina"></label>
+    <label>Nome da sua empresa<input id="nome" maxlength="32" placeholder="Ex: Clínica Lumina" autocomplete="organization"></label>
     <label>Cor de destaque<input id="cor" type="color" style="height:46px"></label>
     <label>Pacote<select id="pacote"></select></label>
     <button class="btn zap" id="quero" style="width:100%">Quero essa página no WhatsApp</button>
@@ -99,7 +108,7 @@ footer{border-top:1px solid var(--line);margin-top:72px;padding:24px 0 90px;colo
 <script>
 // ===== EDITE AQUI =====
 const WHATS = "5511978754511"; // seu número: 55 + DDD + número
-const PLANOS = [ // mp: cole o link de pagamento criado no Mercado Pago
+const PLANOS = [ // mp: cole o link de pagamento HTTPS criado no Mercado Pago
  {n:"Essencial",p:297,mp:"",i:["Página única","Botão de WhatsApp","Funciona no celular"]},
  {n:"Vitrine + Conversão",p:597,mp:"",best:1,i:["Modelo do seu nicho","Agendamento ou pedido pelo WhatsApp","Botão de pagamento Mercado Pago"]},
  {n:"Escala",p:997,mp:"",i:["Várias páginas","Tudo do Vitrine","Página por serviço"]}
@@ -113,16 +122,31 @@ const MODELOS = {
  "Marmitaria":{nome:"Sabor de Casa",bg:"#fff8e8",tx:"#33210f",ac:"#c2261f",font:"'Bricolage Grotesque',sans-serif",r:"14px",h:"Peça sua marmita de hoje",s:"Toque nos itens e informe o endereço.",campos:"end",multi:1,itens:[["Marmita P",18],["Marmita M",23],["Marmita G",28],["Refrigerante",7]],btn:"Enviar pedido"}
 };
 // ===== FIM =====
+
 const $ = id => document.getElementById(id);
-const esc = t => t.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const esc = t => String(t).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeUrl = u => {
+  try {
+    const parsed = new URL(u);
+    return parsed.protocol === "https:" ? parsed.href : "";
+  } catch { return ""; }
+};
 const brl = v => v ? v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"}) : "Grátis";
-const zap = msg => { festa(); window.open(`https://wa.me/${WHATS}?text=${encodeURIComponent(msg)}`,"_blank","noopener"); };
+const zap = msg => {
+  festa();
+  const url = `https://wa.me/${WHATS}?text=${encodeURIComponent(msg)}`;
+  const win = window.open(url, "_blank", "noopener,noreferrer");
+  if (win) win.opener = null;
+};
+
 let atual = "Clínica", sel = new Set();
-const nome = () => $("nome").value.trim() || MODELOS[atual].nome;
+const nome = () => $("nome").value.trim().slice(0,32) || MODELOS[atual].nome;
 
 function cor(){
-  const h=$("cor").value, n=parseInt(h.slice(1),16);
-  const luz=.299*(n>>16)+.587*(n>>8&255)+.114*(n&255);
+  const h = /^#[0-9a-f]{6}$/i.test($("cor").value) ? $("cor").value : MODELOS[atual].ac;
+  $("cor").value = h;
+  const n = parseInt(h.slice(1),16);
+  const luz = .299*(n>>16)+.587*(n>>8&255)+.114*(n&255);
   $("phone").style.setProperty("--ac",h);
   $("phone").style.setProperty("--acx",luz>150?"#111":"#fff");
 }
@@ -131,15 +155,16 @@ function total(){
   contar($("tot"),t,sel.size);
 }
 function modelo(k){
+  if(!Object.hasOwn(MODELOS,k)) return;
   atual=k; sel=new Set(); const m=MODELOS[k], ph=$("phone").style;
   ph.setProperty("--pbg",m.bg); ph.setProperty("--ptx",m.tx); ph.setProperty("--font",m.font); ph.setProperty("--r",m.r);
   $("cor").value=m.ac; cor();
-  const extra = m.campos==="end" ? '<label>Endereço de entrega<input id="c1" placeholder="Rua, número, bairro"></label>'
-    : m.campos==="carro" ? '<label>Carro e ano<input id="c1" placeholder="Ex: Gol 2015"></label>'
+  const extra = m.campos==="end" ? '<label>Endereço de entrega<input id="c1" maxlength="120" placeholder="Rua, número, bairro"></label>'
+    : m.campos==="carro" ? '<label>Carro e ano<input id="c1" maxlength="60" placeholder="Ex: Gol 2015"></label>'
     : '<label>Dia<input id="c1" type="date"></label><label>Período<select id="c2"><option>Manhã</option><option>Tarde</option><option>Noite</option></select></label>';
-  $("screen").innerHTML = `<div class="brand">${esc(nome())}</div><h3>${m.h}</h3><p class="sub">${m.s}</p>`+
-    m.itens.map((x,i)=>`<button class="item" data-i="${i}" aria-pressed="false"><span>${x[0]}</span><b>${brl(x[1])}</b></button>`).join("")+
-    `<div class="total"><span>Total</span><span id="tot">—</span></div>${extra}<button class="btn go" id="pedir">${m.btn}</button><p class="note">Demonstração com preços de exemplo.</p>`;
+  $("screen").innerHTML = `<div class="brand">${esc(nome())}</div><h3>${esc(m.h)}</h3><p class="sub">${esc(m.s)}</p>`+
+    m.itens.map((x,i)=>`<button type="button" class="item" data-i="${i}" aria-pressed="false"><span>${esc(x[0])}</span><b>${esc(brl(x[1]))}</b></button>`).join("")+
+    `<div class="total"><span>Total</span><span id="tot">—</span></div>${extra}<button type="button" class="btn go" id="pedir">${esc(m.btn)}</button><p class="note">Demonstração com preços de exemplo.</p>`;
   const tela=$("screen"); tela.classList.remove("entra"); void tela.offsetWidth; tela.classList.add("entra"); tela.scrollTop=0;
   document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-pressed",b.textContent===k));
 }
@@ -147,6 +172,7 @@ $("screen").onclick = e => {
   const it=e.target.closest(".item"), m=MODELOS[atual];
   if(it){
     const i=+it.dataset.i, tinha=sel.has(i);
+    if(!Number.isInteger(i) || i < 0 || i >= m.itens.length) return;
     if(!m.multi) sel.clear();
     tinha ? sel.delete(i) : sel.add(i);
     document.querySelectorAll(".item").forEach(b=>b.setAttribute("aria-pressed",sel.has(+b.dataset.i)));
@@ -156,26 +182,26 @@ $("screen").onclick = e => {
     if(!sel.size) return aviso("Escolha pelo menos um item.");
     if(!$("c1").value.trim()) return aviso("Preencha o campo acima do botão.");
     const itens=[...sel].map(i=>m.itens[i][0]).join(", ");
-    const dado=m.campos==="data" ? $("c1").value.split("-").reverse().join("/")+" ("+$("c2").value+")" : $("c1").value;
+    const dado=m.campos==="data" ? $("c1").value.split("-").reverse().join("/")+" ("+$("c2").value+")" : $("c1").value.trim();
     zap(`[TESTE ${atual}] ${nome()}\nItens: ${itens}\nTotal: ${$("tot").textContent}\n${m.campos==="end"?"Endereço":m.campos==="carro"?"Carro":"Data"}: ${dado}`);
   }
 };
-Object.keys(MODELOS).forEach(k=>{const b=document.createElement("button");b.textContent=k;b.onclick=()=>modelo(k);$("tabs").append(b)});
+Object.keys(MODELOS).forEach(k=>{const b=document.createElement("button");b.type="button";b.textContent=k;b.onclick=()=>modelo(k);$("tabs").append(b)});
 PLANOS.forEach((p,i)=>{
-  $("pacote").add(new Option(`${p.n} — ${brl(p.p)}`,i,p.best,p.best));
+  $("pacote").add(new Option(`${p.n} — ${brl(p.p)}`,i,Boolean(p.best),Boolean(p.best)));
   const d=document.createElement("article"); d.className="plan"+(p.best?" best":"");
-  d.innerHTML=`<h3>${p.n}${p.best?" (recomendado)":""}</h3><strong>${brl(p.p)}</strong><ul>${p.i.map(x=>`<li>${x}</li>`).join("")}</ul><button class="btn zap">Fechar pelo WhatsApp</button>${p.mp?`<a class="btn mp" href="${p.mp}" target="_blank" rel="noopener">Pagar com Mercado Pago</a>`:""}`;
+  const mpLink = safeUrl(p.mp);
+  d.innerHTML=`<h3>${esc(p.n)}${p.best?" (recomendado)":""}</h3><strong>${esc(brl(p.p))}</strong><ul>${p.i.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><button type="button" class="btn zap">Fechar pelo WhatsApp</button>${mpLink?`<a class="btn mp" href="${esc(mpLink)}" target="_blank" rel="noopener noreferrer">Pagar com Mercado Pago</a>`:""}`;
   d.querySelector("button").onclick=()=>zap(`Olá! Quero o pacote ${p.n} (${brl(p.p)}).`);
   $("planos").append(d);
 });
-$("nome").oninput=()=>document.querySelector(".brand").textContent=nome();
+$("nome").oninput=()=>{const b=document.querySelector(".brand"); if(b) b.textContent=nome();};
 $("cor").oninput=cor;
 $("quero").onclick=()=>zap(`Olá! Testei no vystem.com.br e quero essa página.\nEmpresa: ${nome()}\nModelo: ${atual}\nCor: ${$("cor").value}\nPacote: ${$("pacote").selectedOptions[0].text}`);
 $("flutua").onclick=()=>zap("Olá! Quero uma página para o meu negócio.");
 $("ano").textContent=new Date().getFullYear();
 modelo(atual);
-</script>
-<script>
+
 const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
 let tAviso, quadro, anterior=0;
 function aviso(t){const a=$("aviso");a.textContent=t;a.style.display="block";clearTimeout(tAviso);tAviso=setTimeout(()=>a.style.display="none",2800)}
@@ -209,7 +235,7 @@ function rede(){
   });
   if(!calmo)requestAnimationFrame(rede);
 }
-addEventListener("pointermove",e=>{dedo.x=e.clientX;dedo.y=e.clientY});
+addEventListener("pointermove",e=>{dedo.x=e.clientX;dedo.y=e.clientY},{passive:true});
 addEventListener("resize",()=>{medir();if(calmo)rede()});
 
 // Confete ao enviar
@@ -240,21 +266,28 @@ $("imagem").onclick=()=>{
   escreve("Pacote: "+$("pacote").selectedOptions[0].text,1450,40);
   escreve("Prévia de demonstração, preços de exemplo",1540,32);
   g.fillStyle=getComputedStyle($("phone")).getPropertyValue("--acx");escreve("vystem.com.br",1735,54);
-  const a=document.createElement("a");a.download="proposta-vystem.png";a.href=c.toDataURL();a.click();
+  const a=document.createElement("a");a.download="proposta-vystem.png";a.href=c.toDataURL("image/png");a.click();
 };
 
 // Link compartilhável e rascunho salvo
-const estado=()=>new URLSearchParams({n:$("nome").value,m:atual,c:$("cor").value}).toString();
-function guardar(){try{localStorage.setItem("vystem",estado())}catch(e){}}
+const estado=()=>new URLSearchParams({n:$("nome").value.slice(0,32),m:atual,c:$("cor").value}).toString();
+function guardar(){try{localStorage.setItem("vystem",estado())}catch{}}
 function restaurar(){
   let t=location.hash.slice(1);
-  if(!new URLSearchParams(t).has("m")){try{t=localStorage.getItem("vystem")||""}catch(e){t=""}}
+  if(!new URLSearchParams(t).has("m")){try{t=localStorage.getItem("vystem")||""}catch{t=""}}
   const q=new URLSearchParams(t),m=q.get("m");
   if(!Object.hasOwn(MODELOS,m))return;
   $("nome").value=(q.get("n")||"").slice(0,32);modelo(m);
   if(/^#[0-9a-f]{6}$/i.test(q.get("c"))){$("cor").value=q.get("c");cor()}
 }
-$("link").onclick=()=>navigator.clipboard.writeText(location.href.split("#")[0]+"#"+estado()).then(()=>aviso("Link copiado")).catch(()=>aviso("Não foi possível copiar o link"));
+$("link").onclick=()=>{
+  const shareUrl = location.href.split("#")[0]+"#"+estado();
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(shareUrl).then(()=>aviso("Link copiado")).catch(()=>aviso("Não foi possível copiar o link"));
+  } else {
+    aviso("Copie o endereço da barra do navegador");
+  }
+};
 for(const ev of ["input","click"])$("simulador").addEventListener(ev,guardar);
 $("tabs").addEventListener("click",guardar);
 restaurar();medir();rede();
