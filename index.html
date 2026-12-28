@@ -2,89 +2,102 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
+<script>
+if(location.protocol==="http:"&&/(^|\.)vystem\.com\.br$/.test(location.hostname))location.replace("https://"+location.host+location.pathname+location.search+location.hash);
+</script>
 <title>VYSTEM — Teste sua página antes de pagar</title>
 <meta name="description" content="Escolha o modelo do seu negócio, personalize nome e cor, e teste como seu cliente vai pedir pelo WhatsApp antes de pagar.">
 <meta property="og:title" content="VYSTEM — Teste sua página antes de pagar">
 <meta property="og:description" content="Veja sua página funcionando no celular antes de contratar. Agendamento e pedidos direto no WhatsApp.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://vystem.com.br/">
+<link rel="canonical" href="https://vystem.com.br/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffd700'/%3E%3Cpath d='M7 8l9 17 9-17' fill='none' stroke='%2309090b' stroke-width='5'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Fraunces:wght@600&family=Oswald:wght@600&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#08080a;--card:#131318;--line:#2a2a33;--txt:#f4f4f6;--mut:#a9a9b4;--gold:#ffd700}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:80px;color-scheme:dark}
 body{font:400 16px/1.55 Inter,sans-serif;background:var(--bg);color:var(--txt)}
 .w{width:min(1100px,92%);margin:auto}
-h1,h2,.logo{font-family:'Bricolage Grotesque',sans-serif;line-height:1.1}
+h1,h2,h3,.logo{font-family:'Bricolage Grotesque',sans-serif;line-height:1.1}
 a{color:inherit;text-decoration:none}
 button,input,select{font:inherit}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 header{position:sticky;top:0;background:#08080aee;border-bottom:1px solid var(--line);z-index:5}
 header .w{display:flex;justify-content:space-between;align-items:center;height:64px}
+nav{display:flex;gap:22px;align-items:center}
 .logo{font-size:1.35rem;font-weight:800}
 .btn{display:inline-block;border:0;border-radius:10px;padding:12px 18px;font-weight:800;cursor:pointer;text-align:center;background:var(--gold);color:#09090b}
+.btn:active,.item:active{transform:scale(.97)}
 .zap{background:#25d366;color:#051b0e}.mp{background:#009ee3;color:#fff}
-h1{font-size:clamp(2.1rem,5vw,3.6rem);margin:56px 0 14px;max-width:15ch}
+.sim{display:grid;grid-template-columns:minmax(0,1fr) 380px;grid-template-rows:auto auto 1fr;grid-template-areas:"intro phone" "tabs phone" "panel phone";column-gap:48px;padding-top:36px}
+.intro{grid-area:intro}
+h1{font-size:clamp(2.1rem,4.2vw,3.2rem);margin-bottom:14px;max-width:16ch}
 h2{font-size:clamp(1.6rem,3vw,2.2rem);margin:72px 0 18px}
 .mut{color:var(--mut);max-width:60ch}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:30px 0 20px}
+.tabs{grid-area:tabs;display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 18px}
 .tabs button{background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:999px;padding:10px 18px;cursor:pointer}
 .tabs button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
-.sim{display:grid;grid-template-columns:1fr 390px;gap:32px;align-items:start}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
-label{display:block;font-weight:600;font-size:.88rem;margin:0 0 14px}
-input,select{width:100%;margin-top:5px;padding:11px;border-radius:9px;border:1px solid var(--line);background:#0c0c10;color:#fff}
-.phone{border:9px solid #24242c;border-radius:38px;overflow:hidden;background:var(--pbg);color:var(--ptx)}
-.phone *{color-scheme:light}
-.screen{height:660px;overflow-y:auto;padding:26px 20px}
+.panel{grid-area:panel;align-self:start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+label{display:block;font-weight:600;font-size:.88rem;margin-bottom:14px}
+input,select{width:100%;margin-top:5px;padding:11px;font-size:16px;border-radius:9px;border:1px solid var(--line);background:#0c0c10;color:#fff}
+.full{width:100%}
+.extra{width:100%;margin-top:10px;background:transparent;color:#fff;border:1px solid var(--line)}
+.phone{grid-area:phone;align-self:start;position:sticky;top:80px;border:9px solid #24242c;border-radius:38px;overflow:hidden;background:var(--pbg);color:var(--ptx);color-scheme:light}
+.screen{height:min(660px,calc(100vh - 122px));min-height:440px;overflow-y:auto;padding:26px 20px}
 .brand{font-weight:800;margin-bottom:28px;overflow-wrap:anywhere}
 .screen h3{font:600 2rem/1.12 var(--font);margin-bottom:10px}
-.screen .sub{opacity:.8;margin-bottom:20px}
-.item{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;padding:13px;margin-bottom:8px;border-radius:var(--r);border:1px solid #8886;background:transparent;color:inherit;cursor:pointer;text-align:left}
-.item[aria-pressed=true]{border:2px solid var(--ac);background:#8882}
+.sub{opacity:.8;margin-bottom:20px}
+.item{display:flex;justify-content:space-between;gap:10px;width:100%;padding:13px;margin-bottom:8px;border-radius:var(--r);border:2px solid #8884;background:transparent;color:inherit;cursor:pointer;text-align:left}
+.item[aria-pressed=true]{border-color:var(--ac);background:#8882}
 .screen input,.screen select{background:#fff;color:#111;border-color:#bbb}
 .total{display:flex;justify-content:space-between;font-weight:800;margin:14px 0}
 .go{width:100%;background:var(--ac);color:var(--acx);border-radius:var(--r)}
-.note{font-size:.76rem;opacity:.65;margin-top:10px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch}
-.plan{display:flex;flex-direction:column;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+.note{font-size:.78rem;opacity:.7;margin-top:10px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.plan{display:flex;flex-direction:column;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
 .plan.best{border:2px solid var(--gold)}
 .plan strong{font-size:2.2rem}
 .plan ul{padding-left:18px;color:var(--mut);flex:1}
 ol{padding-left:20px;display:grid;gap:8px}
 details{border-bottom:1px solid var(--line);padding:14px 0}summary{cursor:pointer;font-weight:600}
-footer{border-top:1px solid var(--line);margin-top:72px;padding:24px 0 90px;color:var(--mut)}
-.float{position:fixed;right:16px;bottom:16px;border-radius:999px;z-index:6}
-@media(max-width:850px){.sim,.grid{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--line);margin-top:72px;padding:24px 0 calc(90px + env(safe-area-inset-bottom,0px));color:var(--mut)}
+.float{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));border-radius:999px;z-index:6}
 #fundo,#festa{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
-#fundo{z-index:-1;opacity:.6}#festa{z-index:20}
-.screen.entra{animation:entra .4s ease}@keyframes entra{from{opacity:0;transform:translateX(24px)}}
-.item,.btn{transition:transform .15s,background .2s}.item:active,.btn:active{transform:scale(.97)}
-#aviso{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#fff;color:#111;padding:12px 18px;border-radius:10px;font-weight:600;width:max-content;max-width:90%;z-index:21;display:none}
-.extra{width:100%;margin-top:10px;background:transparent;color:#fff;border:1px solid var(--line)}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#fundo{z-index:-1;opacity:.5}#festa{z-index:20}
+#aviso{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#fff;color:#111;padding:12px 18px;border-radius:10px;font-weight:600;width:max-content;max-width:90%;z-index:21;display:none}
+.entra{animation:entra .4s ease}@keyframes entra{from{opacity:0;transform:translateX(24px)}}
+@media(max-width:900px){
+ .sim{grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "tabs" "phone" "panel";grid-template-rows:none}
+ .phone{position:static;width:100%;max-width:390px;margin:0 auto 20px}
+ .screen{height:min(620px,72vh)}
+ .grid{grid-template-columns:1fr}
+ nav a:not(.btn){display:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <canvas id="fundo" aria-hidden="true"></canvas><canvas id="festa" aria-hidden="true"></canvas><div id="aviso" role="status"></div>
-<header><div class="w"><a href="#" class="logo">VYSTEM</a><a class="btn" href="#pacotes">Ver pacotes</a></div></header>
+<header><div class="w"><a href="#" class="logo">VYSTEM</a><nav><a href="#como">Como funciona</a><a href="#duvidas">Dúvidas</a><a class="btn" href="#pacotes">Ver pacotes</a></nav></div></header>
 <main class="w">
-<h1>Veja sua página funcionando antes de pagar</h1>
-<p class="mut">Escolha o modelo do seu negócio, coloque seu nome e teste como o seu cliente vai pedir pelo WhatsApp.</p>
-
-<div class="tabs" id="tabs"></div>
 <section class="sim" id="simulador">
+  <div class="intro">
+    <h1>Veja sua página funcionando antes de pagar</h1>
+    <p class="mut">Escolha o modelo do seu negócio, coloque seu nome e teste como o seu cliente vai pedir pelo WhatsApp.</p>
+  </div>
+  <div class="tabs" id="tabs" role="group" aria-label="Modelo do negócio"></div>
   <div class="phone" id="phone"><div class="screen" id="screen"></div></div>
-  <div class="panel" style="order:-1">
-    <label>Nome da sua empresa<input id="nome" maxlength="32" placeholder="Ex: Clínica Lumina" autocomplete="organization"></label>
+  <div class="panel">
+    <label>Nome da sua empresa<input id="nome" maxlength="32" autocomplete="organization"></label>
     <label>Cor de destaque<input id="cor" type="color" style="height:46px"></label>
     <label>Pacote<select id="pacote"></select></label>
-    <button class="btn zap" id="quero" style="width:100%">Quero essa página no WhatsApp</button>
+    <button class="btn zap full" id="quero">Quero essa página no WhatsApp</button>
     <p class="note">A mensagem já vai com modelo, nome, cor e pacote.</p>
     <button class="btn extra" id="imagem">Baixar imagem da proposta</button>
     <button class="btn extra" id="link">Copiar link desta prévia</button>
@@ -94,27 +107,28 @@ footer{border-top:1px solid var(--line);margin-top:72px;padding:24px 0 90px;colo
 <h2 id="pacotes">Pacotes</h2>
 <div class="grid" id="planos"></div>
 
-<h2>Como funciona</h2>
+<h2 id="como">Como funciona</h2>
 <ol><li>Você testa o modelo aqui e envia sua escolha.</li><li>Confirmamos textos, fotos, preços e prazo pelo WhatsApp.</li><li>Você aprova a página e ela vai para o ar.</li></ol>
 
-<h2>Dúvidas comuns</h2>
+<h2 id="duvidas">Dúvidas comuns</h2>
+<details><summary>Preciso pagar para testar?</summary><p class="mut">Não. Você testa o modelo nesta página e só fecha se quiser.</p></details>
 <details><summary>Os modelos podem ser alterados?</summary><p class="mut">Sim. Cores, textos, serviços e preços são ajustados ao seu negócio.</p></details>
 <details><summary>Como posso pagar?</summary><p class="mut">Pelo Mercado Pago ou combinando direto no WhatsApp.</p></details>
-<details><summary>Domínio está incluso?</summary><p class="mut">Confirme no WhatsApp antes de fechar o pacote.</p></details>
+<details><summary>Domínio está incluso?</summary><p class="mut">Informamos pelo WhatsApp, antes de você fechar o pacote.</p></details>
 </main>
 <footer><div class="w">© <span id="ano"></span> VYSTEM — vystem.com.br</div></footer>
 <button class="btn zap float" id="flutua">WhatsApp</button>
 
 <script>
 // ===== EDITE AQUI =====
-const WHATS = "5511978754511"; // seu número: 55 + DDD + número
-const PLANOS = [ // mp: cole o link de pagamento HTTPS criado no Mercado Pago
+const WHATS="5511978754511"; // 55 + DDD + número
+const PLANOS=[ // mp: cole o link de pagamento HTTPS do Mercado Pago
  {n:"Essencial",p:297,mp:"",i:["Página única","Botão de WhatsApp","Funciona no celular"]},
  {n:"Vitrine + Conversão",p:597,mp:"",best:1,i:["Modelo do seu nicho","Agendamento ou pedido pelo WhatsApp","Botão de pagamento Mercado Pago"]},
  {n:"Escala",p:997,mp:"",i:["Várias páginas","Tudo do Vitrine","Página por serviço"]}
 ];
 // preços dos modelos são exemplos
-const MODELOS = {
+const MODELOS={
  "Clínica":{nome:"Clínica Lumina",bg:"#f4f9f8",tx:"#12302d",ac:"#0f766e",font:"Fraunces,serif",r:"16px",h:"Sua consulta marcada sem esperar no telefone",s:"Escolha o atendimento, o dia e o período.",campos:"data",itens:[["Avaliação",120],["Limpeza de pele",180],["Retorno",0]],btn:"Pedir horário"},
  "Oficina":{nome:"Auto Center Silva",bg:"#17191d",tx:"#f5f5f5",ac:"#ff6a1f",font:"Oswald,sans-serif",r:"4px",h:"Orçamento do seu carro direto no WhatsApp",s:"Marque os serviços e informe o veículo.",campos:"carro",multi:1,itens:[["Troca de óleo",150],["Freios",220],["Alinhamento",90],["Diagnóstico",80]],btn:"Pedir orçamento"},
  "Barbearia":{nome:"Barbearia Dom",bg:"#201a16",tx:"#f6efe6",ac:"#d8a657",font:"Oswald,sans-serif",r:"8px",h:"Monte seu horário em poucos toques",s:"Combine serviços e veja o total.",campos:"data",multi:1,itens:[["Corte",40],["Barba",30],["Sobrancelha",15]],btn:"Agendar"},
@@ -123,135 +137,72 @@ const MODELOS = {
 };
 // ===== FIM =====
 
-const $ = id => document.getElementById(id);
-const esc = t => String(t).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const safeUrl = u => {
-  try {
-    const parsed = new URL(u);
-    return parsed.protocol === "https:" ? parsed.href : "";
-  } catch { return ""; }
-};
-const brl = v => v ? v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"}) : "Grátis";
-const zap = msg => {
-  festa();
-  const url = `https://wa.me/${WHATS}?text=${encodeURIComponent(msg)}`;
-  const win = window.open(url, "_blank", "noopener,noreferrer");
-  if (win) win.opener = null;
-};
-
-let atual = "Clínica", sel = new Set();
-const nome = () => $("nome").value.trim().slice(0,32) || MODELOS[atual].nome;
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const https=u=>{try{const x=new URL(u);return x.protocol==="https:"?x.href:""}catch{return ""}};
+const brl=v=>v?v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"}):"Grátis";
+const calmo=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let atual="Clínica",sel=new Set(),tAviso;
+const nome=()=>$("nome").value.trim()||MODELOS[atual].nome;
+const zap=msg=>{festa();window.open(`https://wa.me/${WHATS}?text=${encodeURIComponent(msg)}`,"_blank","noopener,noreferrer")};
+function aviso(t){const a=$("aviso");a.textContent=t;a.style.display="block";clearTimeout(tAviso);tAviso=setTimeout(()=>a.style.display="none",2800)}
+function hoje(){const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)}
 
 function cor(){
-  const h = /^#[0-9a-f]{6}$/i.test($("cor").value) ? $("cor").value : MODELOS[atual].ac;
-  $("cor").value = h;
-  const n = parseInt(h.slice(1),16);
-  const luz = .299*(n>>16)+.587*(n>>8&255)+.114*(n&255);
+  const h=$("cor").value,n=parseInt(h.slice(1),16);
+  const luz=.299*(n>>16)+.587*(n>>8&255)+.114*(n&255);
   $("phone").style.setProperty("--ac",h);
   $("phone").style.setProperty("--acx",luz>150?"#111":"#fff");
 }
-function total(){
-  const t=[...sel].reduce((s,i)=>s+MODELOS[atual].itens[i][1],0);
-  contar($("tot"),t,sel.size);
-}
 function modelo(k){
-  if(!Object.hasOwn(MODELOS,k)) return;
-  atual=k; sel=new Set(); const m=MODELOS[k], ph=$("phone").style;
-  ph.setProperty("--pbg",m.bg); ph.setProperty("--ptx",m.tx); ph.setProperty("--font",m.font); ph.setProperty("--r",m.r);
-  $("cor").value=m.ac; cor();
-  const extra = m.campos==="end" ? '<label>Endereço de entrega<input id="c1" maxlength="120" placeholder="Rua, número, bairro"></label>'
-    : m.campos==="carro" ? '<label>Carro e ano<input id="c1" maxlength="60" placeholder="Ex: Gol 2015"></label>'
-    : '<label>Dia<input id="c1" type="date"></label><label>Período<select id="c2"><option>Manhã</option><option>Tarde</option><option>Noite</option></select></label>';
-  $("screen").innerHTML = `<div class="brand">${esc(nome())}</div><h3>${esc(m.h)}</h3><p class="sub">${esc(m.s)}</p>`+
-    m.itens.map((x,i)=>`<button type="button" class="item" data-i="${i}" aria-pressed="false"><span>${esc(x[0])}</span><b>${esc(brl(x[1]))}</b></button>`).join("")+
-    `<div class="total"><span>Total</span><span id="tot">—</span></div>${extra}<button type="button" class="btn go" id="pedir">${esc(m.btn)}</button><p class="note">Demonstração com preços de exemplo.</p>`;
-  const tela=$("screen"); tela.classList.remove("entra"); void tela.offsetWidth; tela.classList.add("entra"); tela.scrollTop=0;
+  atual=k;sel=new Set();
+  const m=MODELOS[k],ph=$("phone").style;
+  ph.setProperty("--pbg",m.bg);ph.setProperty("--ptx",m.tx);ph.setProperty("--font",m.font);ph.setProperty("--r",m.r);
+  $("cor").value=m.ac;cor();
+  $("nome").placeholder="Ex: "+m.nome;
+  const extra=m.campos==="end"?'<label>Endereço de entrega<input id="c1" maxlength="120" placeholder="Rua, número, bairro"></label>'
+    :m.campos==="carro"?'<label>Carro e ano<input id="c1" maxlength="60" placeholder="Ex: Gol 2015"></label>'
+    :`<label>Dia<input id="c1" type="date" min="${hoje()}"></label><label>Período<select id="c2"><option>Manhã</option><option>Tarde</option><option>Noite</option></select></label>`;
+  const tela=$("screen");
+  tela.innerHTML=`<div class="brand">${esc(nome())}</div><h3>${esc(m.h)}</h3><p class="sub">${esc(m.s)}</p>`+
+    m.itens.map((x,i)=>`<button type="button" class="item" data-i="${i}" aria-pressed="false"><span>${esc(x[0])}</span><b>${brl(x[1])}</b></button>`).join("")+
+    `<div class="total"><span>Total</span><span id="tot" aria-live="polite">—</span></div>${extra}<button type="button" class="btn go" id="pedir">${esc(m.btn)}</button><p class="note">Demonstração com preços de exemplo.</p>`;
+  tela.classList.remove("entra");void tela.offsetWidth;tela.classList.add("entra");tela.scrollTop=0;
   document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-pressed",b.textContent===k));
 }
-$("screen").onclick = e => {
-  const it=e.target.closest(".item"), m=MODELOS[atual];
+$("screen").onclick=e=>{
+  const it=e.target.closest(".item"),m=MODELOS[atual];
   if(it){
-    const i=+it.dataset.i, tinha=sel.has(i);
-    if(!Number.isInteger(i) || i < 0 || i >= m.itens.length) return;
-    if(!m.multi) sel.clear();
-    tinha ? sel.delete(i) : sel.add(i);
+    const i=+it.dataset.i,tinha=sel.has(i);
+    if(!m.multi)sel.clear();
+    tinha?sel.delete(i):sel.add(i);
     document.querySelectorAll(".item").forEach(b=>b.setAttribute("aria-pressed",sel.has(+b.dataset.i)));
-    total();
+    $("tot").textContent=sel.size?brl([...sel].reduce((s,j)=>s+m.itens[j][1],0)):"—";
   }
   if(e.target.id==="pedir"){
-    if(!sel.size) return aviso("Escolha pelo menos um item.");
-    if(!$("c1").value.trim()) return aviso("Preencha o campo acima do botão.");
+    const v=$("c1").value.trim();
+    if(!sel.size)return aviso("Escolha pelo menos um item.");
+    if(!v)return aviso("Preencha o campo acima do botão.");
+    if(m.campos==="data"&&v<hoje())return aviso("Escolha uma data a partir de hoje.");
     const itens=[...sel].map(i=>m.itens[i][0]).join(", ");
-    const dado=m.campos==="data" ? $("c1").value.split("-").reverse().join("/")+" ("+$("c2").value+")" : $("c1").value.trim();
+    const dado=m.campos==="data"?v.split("-").reverse().join("/")+" ("+$("c2").value+")":v;
     zap(`[TESTE ${atual}] ${nome()}\nItens: ${itens}\nTotal: ${$("tot").textContent}\n${m.campos==="end"?"Endereço":m.campos==="carro"?"Carro":"Data"}: ${dado}`);
   }
 };
 Object.keys(MODELOS).forEach(k=>{const b=document.createElement("button");b.type="button";b.textContent=k;b.onclick=()=>modelo(k);$("tabs").append(b)});
 PLANOS.forEach((p,i)=>{
-  $("pacote").add(new Option(`${p.n} — ${brl(p.p)}`,i,Boolean(p.best),Boolean(p.best)));
-  const d=document.createElement("article"); d.className="plan"+(p.best?" best":"");
-  const mpLink = safeUrl(p.mp);
-  d.innerHTML=`<h3>${esc(p.n)}${p.best?" (recomendado)":""}</h3><strong>${esc(brl(p.p))}</strong><ul>${p.i.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><button type="button" class="btn zap">Fechar pelo WhatsApp</button>${mpLink?`<a class="btn mp" href="${esc(mpLink)}" target="_blank" rel="noopener noreferrer">Pagar com Mercado Pago</a>`:""}`;
+  $("pacote").add(new Option(`${p.n} — ${brl(p.p)}`,i,!!p.best,!!p.best));
+  const d=document.createElement("article"),mp=https(p.mp);
+  d.className="plan"+(p.best?" best":"");
+  d.innerHTML=`<h3>${esc(p.n)}${p.best?" (recomendado)":""}</h3><strong>${brl(p.p)}</strong><ul>${p.i.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><button type="button" class="btn zap">Fechar pelo WhatsApp</button>${mp?`<a class="btn mp" href="${esc(mp)}" target="_blank" rel="noopener noreferrer">Pagar com Mercado Pago</a>`:""}`;
   d.querySelector("button").onclick=()=>zap(`Olá! Quero o pacote ${p.n} (${brl(p.p)}).`);
   $("planos").append(d);
 });
-$("nome").oninput=()=>{const b=document.querySelector(".brand"); if(b) b.textContent=nome();};
+$("nome").oninput=()=>{document.querySelector(".brand").textContent=nome()};
 $("cor").oninput=cor;
 $("quero").onclick=()=>zap(`Olá! Testei no vystem.com.br e quero essa página.\nEmpresa: ${nome()}\nModelo: ${atual}\nCor: ${$("cor").value}\nPacote: ${$("pacote").selectedOptions[0].text}`);
 $("flutua").onclick=()=>zap("Olá! Quero uma página para o meu negócio.");
 $("ano").textContent=new Date().getFullYear();
-modelo(atual);
-
-const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
-let tAviso, quadro, anterior=0;
-function aviso(t){const a=$("aviso");a.textContent=t;a.style.display="block";clearTimeout(tAviso);tAviso=setTimeout(()=>a.style.display="none",2800)}
-function contar(el,fim,tem){
-  cancelAnimationFrame(quadro);
-  if(!tem){anterior=0;el.textContent="—";return}
-  const de=anterior; anterior=fim; el.textContent=brl(fim);
-  if(calmo||de===fim)return;
-  const t0=performance.now();
-  (function passo(t){const k=Math.min(1,Math.max(0,(t-t0)/350));el.textContent=brl(Math.round(de+(fim-de)*k));if(k<1)quadro=requestAnimationFrame(passo)})(t0);
-}
-
-// Fundo: rede de pontos que segue a cor escolhida e o toque
-const f=$("fundo"), cx=f.getContext("2d"), dedo={x:-999,y:-999};
-let pts=[];
-function medir(){
-  for(const c of [f,$("festa")]){c.width=innerWidth;c.height=innerHeight}
-  pts=Array.from({length:Math.min(90,innerWidth/14|0)},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,vx:Math.random()-.5,vy:Math.random()-.5}));
-}
-function rede(){
-  cx.clearRect(0,0,f.width,f.height); cx.fillStyle=cx.strokeStyle=$("cor").value;
-  pts.forEach((a,i)=>{
-    a.x+=a.vx*.6;a.y+=a.vy*.6;
-    if(a.x<0||a.x>f.width)a.vx*=-1;
-    if(a.y<0||a.y>f.height)a.vy*=-1;
-    cx.globalAlpha=.8;cx.beginPath();cx.arc(a.x,a.y,1.8,0,7);cx.fill();
-    for(const b of [...pts.slice(i+1),dedo]){
-      const d=Math.hypot(a.x-b.x,a.y-b.y), max=b===dedo?180:120;
-      if(d<max){cx.globalAlpha=(1-d/max)*.5;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}
-    }
-  });
-  if(!calmo)requestAnimationFrame(rede);
-}
-addEventListener("pointermove",e=>{dedo.x=e.clientX;dedo.y=e.clientY},{passive:true});
-addEventListener("resize",()=>{medir();if(calmo)rede()});
-
-// Confete ao enviar
-let confete=[];
-function festa(){
-  if(calmo)return;
-  const rodando=confete.length;
-  confete=Array.from({length:120},()=>({x:innerWidth/2,y:innerHeight*.7,vx:(Math.random()-.5)*14,vy:-Math.random()*15-3,c:`hsl(${Math.random()*360},90%,60%)`}));
-  if(!rodando)cair();
-}
-function cair(){
-  const c=$("festa"),g=c.getContext("2d");g.clearRect(0,0,c.width,c.height);
-  confete=confete.filter(p=>p.y<c.height+20);
-  for(const p of confete){p.vy+=.45;p.x+=p.vx;p.y+=p.vy;g.fillStyle=p.c;g.fillRect(p.x,p.y,8,5)}
-  if(confete.length)requestAnimationFrame(cair);
-}
 
 // Proposta em imagem (formato Status)
 $("imagem").onclick=()=>{
@@ -265,32 +216,69 @@ $("imagem").onclick=()=>{
   m.itens.forEach((x,i)=>escreve(x[0]+(x[1]?"  "+brl(x[1]):""),540+i*110,48));
   escreve("Pacote: "+$("pacote").selectedOptions[0].text,1450,40);
   escreve("Prévia de demonstração, preços de exemplo",1540,32);
-  g.fillStyle=getComputedStyle($("phone")).getPropertyValue("--acx");escreve("vystem.com.br",1735,54);
+  g.fillStyle=$("phone").style.getPropertyValue("--acx");escreve("vystem.com.br",1735,54);
   const a=document.createElement("a");a.download="proposta-vystem.png";a.href=c.toDataURL("image/png");a.click();
 };
 
 // Link compartilhável e rascunho salvo
-const estado=()=>new URLSearchParams({n:$("nome").value.slice(0,32),m:atual,c:$("cor").value}).toString();
-function guardar(){try{localStorage.setItem("vystem",estado())}catch{}}
+const estado=()=>new URLSearchParams({n:$("nome").value,m:atual,c:$("cor").value,p:$("pacote").value}).toString();
+const guardar=()=>{try{localStorage.setItem("vystem",estado())}catch{}};
+for(const ev of ["input","change","click"])$("simulador").addEventListener(ev,guardar);
+$("link").onclick=()=>{
+  const u=location.href.split("#")[0]+"#"+estado();
+  if(!navigator.clipboard)return aviso("Não foi possível copiar o link");
+  navigator.clipboard.writeText(u).then(()=>aviso("Link copiado")).catch(()=>aviso("Não foi possível copiar o link"));
+};
 function restaurar(){
   let t=location.hash.slice(1);
   if(!new URLSearchParams(t).has("m")){try{t=localStorage.getItem("vystem")||""}catch{t=""}}
   const q=new URLSearchParams(t),m=q.get("m");
-  if(!Object.hasOwn(MODELOS,m))return;
+  if(!Object.hasOwn(MODELOS,m))return modelo(atual);
   $("nome").value=(q.get("n")||"").slice(0,32);modelo(m);
   if(/^#[0-9a-f]{6}$/i.test(q.get("c"))){$("cor").value=q.get("c");cor()}
+  if(PLANOS[q.get("p")])$("pacote").value=q.get("p");
 }
-$("link").onclick=()=>{
-  const shareUrl = location.href.split("#")[0]+"#"+estado();
-  if(navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(shareUrl).then(()=>aviso("Link copiado")).catch(()=>aviso("Não foi possível copiar o link"));
-  } else {
-    aviso("Copie o endereço da barra do navegador");
-  }
-};
-for(const ev of ["input","click"])$("simulador").addEventListener(ev,guardar);
-$("tabs").addEventListener("click",guardar);
-restaurar();medir();rede();
+
+// Fundo: rede de pontos na cor escolhida
+const f=$("fundo"),cx=f.getContext("2d"),dedo={x:-999,y:-999};
+let pts=[],confete=[];
+function medir(){
+  for(const c of [f,$("festa")]){c.width=innerWidth;c.height=innerHeight}
+  pts=Array.from({length:Math.min(80,innerWidth/16|0)},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,vx:Math.random()-.5,vy:Math.random()-.5}));
+  if(calmo)rede();
+}
+function rede(){
+  cx.clearRect(0,0,f.width,f.height);cx.fillStyle=cx.strokeStyle=$("cor").value;
+  pts.forEach((a,i)=>{
+    a.x+=a.vx*.6;a.y+=a.vy*.6;
+    if(a.x<0||a.x>f.width)a.vx*=-1;
+    if(a.y<0||a.y>f.height)a.vy*=-1;
+    cx.globalAlpha=.8;cx.beginPath();cx.arc(a.x,a.y,1.8,0,7);cx.fill();
+    for(const b of [...pts.slice(i+1),dedo]){
+      const d=Math.hypot(a.x-b.x,a.y-b.y),max=b===dedo?180:120;
+      if(d<max){cx.globalAlpha=(1-d/max)*.5;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}
+    }
+  });
+  if(!calmo)requestAnimationFrame(rede);
+}
+addEventListener("pointermove",e=>{dedo.x=e.clientX;dedo.y=e.clientY},{passive:true});
+addEventListener("resize",medir);
+
+// Confete ao enviar
+function festa(){
+  if(calmo)return;
+  const rodando=confete.length;
+  confete=Array.from({length:120},()=>({x:innerWidth/2,y:innerHeight*.7,vx:(Math.random()-.5)*14,vy:-Math.random()*15-3,c:`hsl(${Math.random()*360},90%,60%)`}));
+  if(!rodando)cair();
+}
+function cair(){
+  const c=$("festa"),g=c.getContext("2d");g.clearRect(0,0,c.width,c.height);
+  confete=confete.filter(p=>p.y<c.height+20);
+  for(const p of confete){p.vy+=.45;p.x+=p.vx;p.y+=p.vy;g.fillStyle=p.c;g.fillRect(p.x,p.y,8,5)}
+  if(confete.length)requestAnimationFrame(cair);
+}
+
+restaurar();medir();if(!calmo)rede();
 </script>
 </body>
 </html>
