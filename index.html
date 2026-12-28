@@ -88,8 +88,8 @@ footer{border-top:1px solid var(--line);margin-top:72px;padding:24px 0 calc(90px
 <main class="w">
 <section class="sim" id="simulador">
   <div class="intro">
-    <h1>Veja sua página funcionando antes de pagar</h1>
-    <p class="mut">Escolha o modelo do seu negócio, coloque seu nome e teste como o seu cliente vai pedir pelo WhatsApp.</p>
+    <h1>Seu cliente escolhe. O pedido chega pronto no seu WhatsApp.</h1>
+    <p class="mut">Escolha o modelo do seu negócio, coloque seu nome e faça um pedido de teste. Em menos de um minuto você vê sua página funcionando, de graça.</p>
   </div>
   <div class="tabs" id="tabs" role="group" aria-label="Modelo do negócio"></div>
   <div class="phone" id="phone"><div class="screen" id="screen"></div></div>
@@ -106,6 +106,16 @@ footer{border-top:1px solid var(--line);margin-top:72px;padding:24px 0 calc(90px
 
 <h2 id="pacotes">Pacotes</h2>
 <div class="grid" id="planos"></div>
+
+<h2>O que muda no seu dia</h2>
+<div class="grid duo"><article class="plan"><h3>Sem página</h3><ul><li>“Quanto custa?” várias vezes por dia</li><li>Pedido incompleto, em vários áudios</li><li>Cliente espera e pode desistir</li></ul></article>
+<article class="plan best"><h3>Com página</h3><ul><li>Serviços e preços à vista</li><li>Pedido chega com itens, total e data</li><li>Você só confirma</li></ul></article></div>
+
+<h2>Em quantos clientes a página se paga?</h2>
+<div class="panel calc"><label>Quanto um cliente gasta, em média (R$)<input id="ticket" type="number" min="1" value="80" inputmode="numeric"></label><label>Pacote<select id="calcp"></select></label><p id="conta" aria-live="polite"></p><p class="note">Conta simples sobre o faturamento, sem descontar seus custos. Não é promessa de vendas.</p></div>
+
+<h2>Avaliações</h2><p class="mut" id="avisoAv">Exemplos ilustrativos de como as avaliações vão aparecer. Não são clientes reais.</p>
+<div class="grid" id="avs"></div>
 
 <h2 id="como">Como funciona</h2>
 <ol><li>Você testa o modelo aqui e envia sua escolha.</li><li>Confirmamos textos, fotos, preços e prazo pelo WhatsApp.</li><li>Você aprova a página e ela vai para o ar.</li></ol>
@@ -133,7 +143,9 @@ const MODELOS={
  "Oficina":{nome:"Auto Center Silva",bg:"#17191d",tx:"#f5f5f5",ac:"#ff6a1f",font:"Oswald,sans-serif",r:"4px",h:"Orçamento do seu carro direto no WhatsApp",s:"Marque os serviços e informe o veículo.",campos:"carro",multi:1,itens:[["Troca de óleo",150],["Freios",220],["Alinhamento",90],["Diagnóstico",80]],btn:"Pedir orçamento"},
  "Barbearia":{nome:"Barbearia Dom",bg:"#201a16",tx:"#f6efe6",ac:"#d8a657",font:"Oswald,sans-serif",r:"8px",h:"Monte seu horário em poucos toques",s:"Combine serviços e veja o total.",campos:"data",multi:1,itens:[["Corte",40],["Barba",30],["Sobrancelha",15]],btn:"Agendar"},
  "Academia":{nome:"Arena Fit",bg:"#0d1410",tx:"#eefbe9",ac:"#a3e635",font:"Oswald,sans-serif",r:"10px",h:"Marque sua aula experimental",s:"Escolha a modalidade, o dia e o período.",campos:"data",itens:[["Musculação",0],["Funcional",0],["Luta",0]],btn:"Reservar aula"},
- "Marmitaria":{nome:"Sabor de Casa",bg:"#fff8e8",tx:"#33210f",ac:"#c2261f",font:"'Bricolage Grotesque',sans-serif",r:"14px",h:"Peça sua marmita de hoje",s:"Toque nos itens e informe o endereço.",campos:"end",multi:1,itens:[["Marmita P",18],["Marmita M",23],["Marmita G",28],["Refrigerante",7]],btn:"Enviar pedido"}
+ "Marmitaria":{nome:"Sabor de Casa",bg:"#fff8e8",tx:"#33210f",ac:"#c2261f",font:"'Bricolage Grotesque',sans-serif",r:"14px",h:"Peça sua marmita de hoje",s:"Toque nos itens e informe o endereço.",campos:"end",multi:1,itens:[["Marmita P",18],["Marmita M",23],["Marmita G",28],["Refrigerante",7]],btn:"Enviar pedido"},
+ "Salão":{nome:"Studio Bela",bg:"#fff4f6",tx:"#3b1020",ac:"#be185d",font:"Fraunces,serif",r:"18px",h:"Seu horário de beleza em poucos toques",s:"Combine os serviços e veja o total.",campos:"data",multi:1,itens:[["Escova",60],["Manicure",35],["Coloração",150]],btn:"Agendar"},
+ "Pet shop":{nome:"Amigo Pet",bg:"#f0f7ff",tx:"#0c2340",ac:"#1d4ed8",font:"'Bricolage Grotesque',sans-serif",r:"16px",h:"Banho marcado sem ligação",s:"Escolha o serviço e o dia.",campos:"data",multi:1,itens:[["Banho",55],["Tosa",70],["Corte de unhas",20]],btn:"Marcar horário"}
 };
 // ===== FIM =====
 
@@ -144,7 +156,7 @@ const brl=v=>v?v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"}):"Grá
 const calmo=matchMedia("(prefers-reduced-motion: reduce)").matches;
 let atual="Clínica",sel=new Set(),tAviso;
 const nome=()=>$("nome").value.trim()||MODELOS[atual].nome;
-const zap=msg=>{festa();window.open(`https://wa.me/${WHATS}?text=${encodeURIComponent(msg)}`,"_blank","noopener,noreferrer")};
+let zap=msg=>{festa();window.open(`https://wa.me/${WHATS}?text=${encodeURIComponent(msg)}`,"_blank","noopener,noreferrer")};
 function aviso(t){const a=$("aviso");a.textContent=t;a.style.display="block";clearTimeout(tAviso);tAviso=setTimeout(()=>a.style.display="none",2800)}
 function hoje(){const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)}
 
@@ -208,9 +220,9 @@ $("ano").textContent=new Date().getFullYear();
 $("imagem").onclick=()=>{
   const c=document.createElement("canvas");c.width=1080;c.height=1920;
   const g=c.getContext("2d"),m=MODELOS[atual];
-  g.fillStyle=m.bg;g.fillRect(0,0,1080,1920);
+  g.fillStyle=getComputedStyle($("phone")).backgroundColor;g.fillRect(0,0,1080,1920);
   g.fillStyle=$("cor").value;g.fillRect(0,0,1080,28);g.fillRect(90,1650,900,130);
-  g.fillStyle=m.tx;
+  g.fillStyle=$("phone").style.getPropertyValue("--c2");g.fillRect(0,28,1080,16);g.fillStyle=getComputedStyle($("phone")).color;
   const escreve=(t,y,tam)=>{g.font=`800 ${tam}px Inter, sans-serif`;g.fillText(t,90,y,900)};
   escreve(nome(),230,82);escreve("Modelo "+atual,340,44);
   m.itens.forEach((x,i)=>escreve(x[0]+(x[1]?"  "+brl(x[1]):""),540+i*110,48));
@@ -221,7 +233,7 @@ $("imagem").onclick=()=>{
 };
 
 // Link compartilhável e rascunho salvo
-const estado=()=>new URLSearchParams({n:$("nome").value,m:atual,c:$("cor").value,p:$("pacote").value}).toString();
+let estado=()=>new URLSearchParams({n:$("nome").value,m:atual,c:$("cor").value,p:$("pacote").value}).toString();
 const guardar=()=>{try{localStorage.setItem("vystem",estado())}catch{}};
 for(const ev of ["input","change","click"])$("simulador").addEventListener(ev,guardar);
 $("link").onclick=()=>{
@@ -279,6 +291,181 @@ function cair(){
 }
 
 restaurar();medir();if(!calmo)rede();
+</script>
+<dialog id="chegou"><h3>É assim que o pedido chega para você</h3><div class="bolha" id="bolha"></div><button class="btn zap full" id="d1">Quero receber pedidos assim</button><button class="btn extra" id="d2">Mostrar para meu sócio</button><button class="btn extra" id="d3">Continuar testando</button></dialog>
+<style>
+.barra{height:8px;background:#0c0c10;border-radius:9px;overflow:hidden;margin:6px 0 18px}.barra i{display:block;height:100%;width:25%;background:var(--gold);transition:width .4s}
+.duo{grid-template-columns:1fr 1fr}.calc{max-width:560px}#conta{font-size:1.25rem;font-weight:800}
+dialog{margin:auto;width:min(420px,92%);background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:18px;padding:22px}dialog::backdrop{background:#000c}
+.bolha{white-space:pre-line;overflow-wrap:anywhere;background:#d9fdd3;color:#111;border-radius:14px 14px 4px 14px;padding:14px;margin:16px 0}
+.selo{align-self:start;font-size:.75rem;border:1px solid var(--gold);color:var(--gold);border-radius:99px;padding:2px 10px}
+.vagas{color:var(--gold);font-weight:600;margin-top:10px}
+@media(max-width:900px){.duo{grid-template-columns:1fr}#planos .best{order:-1}}
+</style>
+<script>
+// VAGAS: preencha só com o número REAL que você consegue entregar no mês (0 esconde)
+const VAGAS=0;
+// Troque por avaliações REAIS (com autorização) e mude exemplo para false
+const AVS=[
+ {t:"Os pedidos chegam completos, só preciso confirmar.",q:"Barbearia",exemplo:true},
+ {t:"O cliente vê o preço antes e a conversa fica mais rápida.",q:"Oficina",exemplo:true},
+ {t:"Testei no celular, pedi ajustes e aprovei.",q:"Clínica",exemplo:true}
+];
+for(const a of AVS){const d=document.createElement("article");d.className="plan";d.innerHTML=`${a.exemplo?'<span class="selo">Exemplo</span>':""}<p>“${esc(a.t)}”</p><b>${esc(a.q)}</b>`;$("avs").append(d)}
+if(!AVS.some(a=>a.exemplo))$("avisoAv").remove();
+if(VAGAS>0)document.querySelector(".intro").insertAdjacentHTML("beforeend",`<p class="vagas">Agenda deste mês: ${VAGAS} vaga(s)</p>`);
+
+// Frase de posicionamento em cada pacote
+["Para começar a aparecer","Para receber pedidos prontos","Para quem tem vários serviços"].forEach((t,i)=>$("planos").children[i].querySelector("strong").insertAdjacentHTML("afterend",`<p>${t}</p>`));
+
+// Progresso da prévia
+let testou=false;
+document.querySelector(".panel").insertAdjacentHTML("afterbegin",'<p><b id="pct"></b></p><div class="barra"><i id="bar"></i></div>');
+function progresso(){
+  const v=25+($("nome").value.trim()?25:0)+(sel.size?25:0)+(testou?25:0);
+  $("bar").style.width=v+"%";
+  $("pct").textContent=v===100?"Sua prévia está pronta":`Sua prévia: ${v}%. ${!$("nome").value.trim()?"Coloque o nome da empresa.":!sel.size?"Toque em um serviço no celular.":"Envie o pedido de teste."}`;
+}
+for(const ev of ["input","click"])$("simulador").addEventListener(ev,progresso);
+
+// Compartilhamento
+const mostrar=()=>window.open("https://wa.me/?text="+encodeURIComponent(`Olha como ficaria a página da ${nome()}: ${location.href.split("#")[0]}#${estado()}`),"_blank","noopener,noreferrer");
+$("link").insertAdjacentHTML("afterend",'<button class="btn extra" id="socio">Enviar prévia para alguém</button>');
+$("socio").onclick=mostrar;
+
+// Pedido de teste: mostra como chega, antes de vender
+const enviar=zap;
+zap=msg=>{
+  if(!msg.startsWith("[TESTE"))return enviar(msg);
+  testou=true;progresso();
+  $("bolha").textContent="Novo pedido\n"+msg.slice(msg.indexOf("]")+2);
+  $("chegou").showModal();
+};
+$("d1").onclick=()=>{$("chegou").close();$("quero").click()};
+$("d2").onclick=mostrar;
+$("d3").onclick=()=>$("chegou").close();
+$("flutua").textContent="Quero minha página";
+
+// Calculadora
+PLANOS.forEach((x,i)=>$("calcp").add(new Option(`${x.n} — ${brl(x.p)}`,i,!!x.best,!!x.best)));
+function conta(){
+  const t=+$("ticket").value,x=PLANOS[$("calcp").value];
+  $("conta").textContent=t>0?`${Math.ceil(x.p/t)} cliente(s) de ${brl(t)} cobrem os ${brl(x.p)} do pacote.`:"Informe um valor maior que zero.";
+}
+$("ticket").oninput=$("calcp").onchange=conta;
+conta();progresso();
+</script>
+<style>
+#visual{margin-bottom:16px;border:1px solid var(--line);border-radius:12px;padding:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.chips button{background:#0c0c10;color:#fff;border:1px solid var(--line);border-radius:99px;padding:7px 12px;cursor:pointer}
+.ops{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.brand,.screen h3{font-family:var(--font)}
+.item[aria-pressed=true]{background:color-mix(in srgb,var(--c2) 22%,transparent)}
+.total{border-top:3px solid var(--c2);padding-top:10px}
+.phone[data-layout=grade] .screen{display:grid;grid-template-columns:1fr 1fr;column-gap:8px;align-content:start}
+.phone[data-layout=grade] .screen>:not(.item){grid-column:1/-1}
+.phone[data-layout=grade] .item{flex-direction:column}
+.phone[data-layout=compacto] .item{padding:7px 10px;margin-bottom:4px;font-size:.9rem}
+.phone[data-capa=colorida] .brand{margin:-26px -20px 0;padding:44px 20px 14px;background:linear-gradient(135deg,var(--ac),var(--c2));color:#fff;text-shadow:0 1px 6px #000a;font-size:1.4rem}
+.phone[data-capa=colorida] h3{margin-top:20px}
+.phone[data-capa=centro] :is(.brand,h3,.sub){text-align:center}
+.phone[data-item=cheio] .item:not([aria-pressed=true]){background:color-mix(in srgb,var(--ac) 14%,transparent);border-color:transparent}
+.phone[data-item=sombra] .item{box-shadow:0 5px 14px color-mix(in srgb,var(--c2) 45%,transparent)}
+.phone[data-textura=pontos]{background-image:radial-gradient(#8885 1px,transparent 1px);background-size:14px 14px}
+.phone[data-textura=gradiente]{background-image:linear-gradient(170deg,transparent 35%,color-mix(in srgb,var(--c2) 40%,transparent))}
+.phone[data-efeito=surgir] .item{animation:sobe .5s ease both}.phone[data-efeito=surgir] .item:nth-of-type(2n){animation-delay:.12s}
+@keyframes sobe{from{opacity:0;transform:translateY(16px)}}
+</style>
+<script>
+const D={fundo:"modelo",c2:"#7c3aed",fonte:"",forma:"modelo",layout:"lista",capa:"simples",item:"contorno",textura:"liso",efeito:"nenhum",emoji:"",titulo:""};
+let EST={...D},tm;
+const OP={
+ fonte:["Letra",{"":"Do modelo",Inter:"Limpa","Bricolage Grotesque":"Moderna",Fraunces:"Elegante",Oswald:"Impacto",Pacifico:"Manuscrita",Orbitron:"Futurista","Courier Prime":"Máquina de escrever","Baloo 2":"Divertida"}],
+ fundo:["Fundo",{modelo:"Do modelo",claro:"Claro",escuro:"Escuro",suave:"Tom suave"}],
+ layout:["Disposição",{lista:"Lista",grade:"Cartões",compacto:"Compacta"}],
+ capa:["Cabeçalho",{simples:"Simples",colorida:"Capa colorida",centro:"Centralizado"}],
+ forma:["Cantos",{modelo:"Do modelo",reto:"Retos",suave:"Suaves",redondo:"Redondos"}],
+ item:["Botões",{contorno:"Contorno",cheio:"Preenchidos",sombra:"Com sombra"}],
+ textura:["Textura",{liso:"Lisa",pontos:"Pontos",gradiente:"Degradê"}],
+ efeito:["Efeito",{nenhum:"Nenhum",digitando:"Título digitando",surgir:"Itens surgindo"}],
+ emoji:["Ícone",{"":"Sem ícone","✨":"✨","✂️":"✂️","🦷":"🦷","🔧":"🔧","🍱":"🍱","💪":"💪","🐶":"🐶","💅":"💅"}]
+};
+const TEMAS={
+ Original:{},
+ Neon:{cor:"#d946ef",c2:"#22d3ee",fundo:"escuro",fonte:"Orbitron",forma:"redondo",item:"sombra",capa:"colorida"},
+ Elegante:{cor:"#1f2937",c2:"#b8860b",fundo:"claro",fonte:"Fraunces",forma:"reto",capa:"centro"},
+ Minimalista:{cor:"#111111",c2:"#9ca3af",fundo:"claro",fonte:"Inter",forma:"suave",layout:"compacto"},
+ Vibrante:{cor:"#e11d48",c2:"#f59e0b",fundo:"suave",fonte:"Baloo 2",forma:"redondo",layout:"grade",capa:"colorida",item:"cheio"},
+ "Retrô":{cor:"#b45309",c2:"#0f766e",fundo:"suave",fonte:"Courier Prime",forma:"reto",textura:"pontos",efeito:"digitando"}
+};
+$("cor").closest("label").insertAdjacentHTML("afterend",`<details id="visual" open><summary>Personalizar o visual</summary><div class="chips" id="temas"></div><div class="ops">
+<label>Segunda cor<input id="c2cor" type="color" style="height:46px"></label>
+${Object.entries(OP).map(([k,[r,o]])=>`<label>${r}<select id="op-${k}">${Object.entries(o).map(([v,t])=>`<option value="${v}">${t}</option>`).join("")}</select></label>`).join("")}</div>
+<label>Título da sua página<input id="titulo" maxlength="60" placeholder="Escreva sua frase"></label>
+<button type="button" class="btn extra" id="sorte">Surpreenda-me</button><button type="button" class="btn extra" id="ver">Ver no celular</button></details>`);
+
+// Fontes extras só carregam quando escolhidas
+function fonte(n){
+  if(!n||document.querySelector(`link[data-f="${n}"]`))return;
+  const l=document.createElement("link");l.rel="stylesheet";l.dataset.f=n;
+  l.href=`https://fonts.googleapis.com/css2?family=${n.replace(/ /g,"+")}&display=swap`;document.head.append(l);
+}
+function titulo(){
+  const h=$("screen").querySelector("h3"),t=EST.titulo||MODELOS[atual].h;
+  clearInterval(tm);
+  if(EST.efeito!=="digitando"||calmo){h.textContent=t;return}
+  let i=0;h.textContent="";
+  tm=setInterval(()=>{h.textContent=t.slice(0,++i);if(i>=t.length)clearInterval(tm)},35);
+}
+function aplicar(){
+  const m=MODELOS[atual],ph=$("phone"),st=ph.style;
+  const [bg,tx]={modelo:[m.bg,m.tx],claro:["#ffffff","#141414"],escuro:["#0f1014","#f4f4f6"],suave:["color-mix(in srgb,var(--ac) 10%,#fff)","#141414"]}[EST.fundo];
+  st.setProperty("--pbg",bg);st.setProperty("--ptx",tx);st.setProperty("--c2",EST.c2);
+  fonte(EST.fonte);st.setProperty("--font",EST.fonte?`'${EST.fonte}',sans-serif`:m.font);
+  st.setProperty("--r",{modelo:m.r,reto:"0px",suave:"12px",redondo:"26px"}[EST.forma]);
+  for(const k of ["layout","capa","item","textura","efeito"])ph.dataset[k]=EST[k];
+  document.querySelector(".brand").textContent=(EST.emoji?EST.emoji+" ":"")+nome();
+}
+function campos(){
+  for(const k in OP)$("op-"+k).value=EST[k];
+  $("c2cor").value=EST.c2;$("titulo").value=EST.titulo;
+}
+const tudo=()=>{campos();aplicar();titulo()};
+for(const k in OP)$("op-"+k).onchange=e=>{EST[k]=e.target.value;aplicar();if(k==="efeito")titulo()};
+$("c2cor").oninput=e=>{EST.c2=e.target.value;aplicar()};
+$("titulo").oninput=e=>{EST.titulo=e.target.value;titulo()};
+$("nome").addEventListener("input",aplicar);
+function tema(n){
+  const {cor:c,...resto}=TEMAS[n];
+  EST={...D,emoji:EST.emoji,titulo:EST.titulo,...resto};
+  $("cor").value=c||MODELOS[atual].ac;cor();tudo();guardar();
+}
+for(const n in TEMAS){const b=document.createElement("button");b.type="button";b.textContent=n;b.onclick=()=>tema(n);$("temas").append(b)}
+$("sorte").onclick=()=>{
+  for(const k in OP)if(k!=="emoji"){const v=Object.keys(OP[k][1]);EST[k]=v[Math.random()*v.length|0]}
+  const hex=()=>"#"+Array.from({length:3},()=>(40+Math.random()*160|0).toString(16).padStart(2,"0")).join("");
+  EST.c2=hex();$("cor").value=hex();cor();tudo();
+};
+$("ver").onclick=()=>$("phone").scrollIntoView({behavior:calmo?"auto":"smooth",block:"center"});
+
+// Mantém as escolhas ao trocar de modelo
+const trocar=modelo;
+modelo=k=>{trocar(k);aplicar();titulo()};
+
+// Salva no link e envia o estilo no pedido
+const base=estado;
+estado=()=>{const q=new URLSearchParams(base());q.set("x",JSON.stringify(EST));return q.toString()};
+const anterior=zap;
+zap=msg=>anterior(msg.startsWith("Olá! Testei")?msg+"\n"+Object.entries(OP).map(([k,[r,o]])=>`${r}: ${o[EST[k]]}`).join("\n")+`\nSegunda cor: ${EST.c2}`+(EST.titulo?`\nTítulo: ${EST.titulo}`:""):msg);
+try{
+  let t=location.hash.slice(1);
+  if(!new URLSearchParams(t).has("m"))t=localStorage.getItem("vystem")||"";
+  const x=JSON.parse(new URLSearchParams(t).get("x"))||{};
+  for(const k in OP)if(Object.hasOwn(OP[k][1],x[k]))EST[k]=x[k];
+  if(/^#[0-9a-f]{6}$/i.test(x.c2))EST.c2=x.c2;
+  if(typeof x.titulo==="string")EST.titulo=x.titulo.slice(0,60);
+}catch{}
+tudo();
 </script>
 </body>
 </html>
